@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title> Gallery-sheet  Code by  Michael</title>
+<meta name="description" content="A cinematic image & video gallery exhibition." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Loading Screen -->
+<div id="loading-screen" aria-hidden="true">
+  <div class="loader-frame">
+    <div class="loader-corner tl"></div>
+    <div class="loader-corner tr"></div>
+    <div class="loader-corner bl"></div>
+    <div class="loader-corner br"></div>
+    <span class="loader-label">APERTURE</span>
+    <span class="loader-sub">focusing…</span>
+  </div>
+</div>
+
+<!-- Scroll progress -->
+<div id="scroll-progress" role="presentation"></div>
+
+<!-- Custom cursor (desktop only) -->
+<div id="cursor-dot" aria-hidden="true"></div>
+<div id="cursor-ring" aria-hidden="true"></div>
+
+<!-- Floating Nav -->
+<header class="floating-nav">
+  <a href="#top" class="brand">
+    <span class="brand-mark">◐</span>
+    <span class="brand-text">APERTURE</span>
+  </a>
+  <nav class="nav-links">
+    <a href="#gallery">Exhibition</a>
+    <a href="#stats">Index</a>
+    <button id="theme-toggle" aria-label="Toggle light and dark mode" title="Toggle theme">
+      <svg id="icon-sun" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="12" y1="1.5" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22.5"/><line x1="1.5" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22.5" y2="12"/><line x1="4.2" y1="4.2" x2="6" y2="6"/><line x1="18" y1="18" x2="19.8" y2="19.8"/><line x1="4.2" y1="19.8" x2="6" y2="18"/><line x1="18" y1="6" x2="19.8" y2="4.2"/></g></svg>
+      <svg id="icon-moon" viewBox="0 0 24 24" width="18" height="18" style="display:none"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="currentColor"/></svg>
+    </button>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section id="top" class="hero">
+  <div class="hero-bg">
+    <img src="https://picsum.photos/id/1015/1800/1200" alt="" aria-hidden="true" class="hero-bg-img" id="hero-bg-img">
+    <div class="hero-veil"></div>
+    <div class="hero-grain"></div>
+  </div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">A private collection · est. 2026</p>
+    <h1 class="hero-title">
+      <span class="line" data-reveal>Light, held</span>
+      <span class="line" data-reveal>still&nbsp;<em>for a moment.</em></span>
+    </h1>
+    <p class="hero-desc" data-reveal>
+      A curated exhibition of photography and motion — thirty-six frames,
+      shot across cities, coastlines and quiet rooms. Look closely.
+    </p>
+    <div class="hero-actions" data-reveal>
+      <a href="#gallery" class="btn-primary">Enter the exhibition <span class="arrow">→</span></a>
+      <button class="btn-ghost" id="hero-search-open">Search the collection</button>
+    </div>
+  </div>
+
+  <div class="scroll-cue">
+    <span>Scroll</span>
+    <div class="scroll-line"><div class="scroll-dot"></div></div>
+  </div>
+
+  <!-- filmstrip ticker -->
+  <div class="filmstrip" aria-hidden="true">
+    <div class="filmstrip-track" id="filmstrip-track"></div>
+  </div>
+</section>
+
+<!-- CONTROLS -->
+<section class="controls-bar" id="gallery">
+  <div class="controls-inner">
+    <div class="search-wrap">
+      <svg viewBox="0 0 24 24" width="17" height="17" class="search-icon"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><line x1="16.2" y1="16.2" x2="21" y2="21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <input type="text" id="search-input" placeholder="Search by title, tag, or category…" aria-label="Search the collection">
+    </div>
+    <div class="filters" id="filters" role="tablist" aria-label="Filter by category"></div>
+  </div>
+  <p class="results-count" id="results-count" aria-live="polite"></p>
+</section>
+
+<!-- GALLERY GRID -->
+<main>
+  <div class="gallery-grid" id="gallery-grid"></div>
+  <div class="empty-state" id="empty-state" hidden>
+    <span class="empty-glyph">◌</span>
+    <h3>No frames match this search</h3>
+    <p>Try a different word, or clear the filter to see the whole collection.</p>
+    <button id="empty-reset" class="btn-ghost">Reset filters</button>
+  </div>
+  <div class="load-more-wrap">
+    <button id="load-more" class="btn-primary">Load more frames</button>
+  </div>
+</main>
+
+<!-- STATS -->
+<section class="stats" id="stats">
+  <div class="stats-grid">
+    <div class="stat"><span class="stat-num" data-count="36">0</span><span class="stat-label">Frames in the collection</span></div>
+    <div class="stat"><span class="stat-num" data-count="9">0</span><span class="stat-label">Categories curated</span></div>
+    <div class="stat"><span class="stat-num" data-count="6">0</span><span class="stat-label">Motion pieces</span></div>
+    <div class="stat"><span class="stat-num" data-count="0" id="fav-stat">0</span><span class="stat-label">Marked as favorites</span></div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <p>APERTURE — an exhibition built frame by frame.</p>
+  <button id="back-to-top" aria-label="Back to top">↑</button>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Media viewer" hidden>
+  <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+  <div class="lightbox-shell">
+    <header class="lightbox-top">
+      <span class="lightbox-counter" id="lightbox-counter">01 / 36</span>
+      <div class="lightbox-tools">
+        <button id="lb-filter-toggle" title="Image filters" aria-label="Toggle filters panel">
+          <svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="1.2" opacity=".5"/></svg>
+        </button>
+        <button id="lb-info-toggle" title="Metadata" aria-label="Toggle metadata panel">i</button>
+        <button id="lb-favorite" title="Favorite" aria-label="Toggle favorite">♡</button>
+        <button id="lb-download" title="Download" aria-label="Download media">⇩</button>
+        <button id="lb-share" title="Share" aria-label="Share media">⇪</button>
+        <button id="lb-fullscreen" title="Fullscreen" aria-label="Toggle fullscreen">⛶</button>
+        <button id="lb-close" title="Close (Esc)" aria-label="Close viewer">✕</button>
+      </div>
+    </header>
+
+    <div class="lightbox-stage">
+      <button class="lb-nav lb-prev" id="lb-prev" aria-label="Previous frame">‹</button>
+      <div class="lightbox-media" id="lightbox-media"></div>
+      <button class="lb-nav lb-next" id="lb-next" aria-label="Next frame">›</button>
+    </div>
+
+    <div class="lightbox-filters" id="lightbox-filters" hidden>
+      <button data-filter="none" class="active">Original</button>
+      <button data-filter="bw">B&amp;W</button>
+      <button data-filter="vintage">Vintage</button>
+      <button data-filter="sepia">Sepia</button>
+      <button data-filter="warm">Warm</button>
+      <button data-filter="cool">Cool</button>
+      <button data-filter="contrast">Contrast</button>
+      <button data-filter="dream">Dream</button>
+      <button data-filter="cinematic">Cinematic</button>
+      <button data-filter="neon">Neon</button>
+    </div>
+
+    <div class="lightbox-info" id="lightbox-info" hidden>
+      <h3 id="lb-title"></h3>
+      <dl>
+        <div><dt>Category</dt><dd id="lb-category"></dd></div>
+        <div><dt>Date</dt><dd id="lb-date"></dd></div>
+        <div><dt>Resolution</dt><dd id="lb-resolution"></dd></div>
+        <div><dt>Type</dt><dd id="lb-type"></dd></div>
+      </dl>
+      <p id="lb-desc"></p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
